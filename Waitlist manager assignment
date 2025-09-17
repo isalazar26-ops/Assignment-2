@@ -1,0 +1,115 @@
+class Node: 
+    def __init__(self, name): 
+        self.name = name 
+        self.next = None
+
+class LinkedList: 
+    def __init__(self): 
+        self.head = None
+
+    def add_front(self, name): 
+        """Add a customer to the front (VIP)."""
+        new_node = Node(name) 
+        new_node.next = self.head
+        self.head = new_node 
+        print(f"{name} added to the front of the waitlist.")
+
+    def add_end(self, name): 
+        """Add a customer to the end (general)."""
+        new_node = Node(name)
+        if self.head is None:
+            self.head = new_node
+            print(f"{name} added to the end of the waitlist.")
+            return
+        current = self.head 
+        while current.next: 
+            current = current.next 
+        current.next = new_node 
+        print(f"{name} added to the end of the waitlist.") 
+
+    def remove(self, name):
+        """Remove a customer by name."""
+        current = self.head 
+        prev = None 
+        while current: 
+            if current.name == name: 
+                if prev: 
+                    prev.next = current.next
+                else: 
+                    self.head = current.next 
+                print(f"Removed {name} from the waitlist.")
+                return
+            prev = current 
+            current = current.next
+        print(f"{name} not found in the waitlist.")  
+
+        
+    def print_list(self):
+        """Print the current waitlist."""
+        if self.head is None: 
+            print("The waitlist is empty.")
+            return 
+        print ("Current waitlist:")
+        current = self.head 
+        while current: 
+            print(f"- {current.name}")
+            current = current.next 
+
+
+def waitlist_manager():
+    waitlist = LinkedList() 
+    while True: 
+        print("\n--- Waitlist ---")
+        print("1. Add customer to front")
+        print("2. Add customer to end")
+        print("3. Remove customer by name")
+        print("4. Print waitlist")
+        print("5. Exit ")
+
+        choice = input("Choose an option (1-5):").strip()
+
+        if choice == "1":
+            name = input("enter customer name to add to front: ")
+            waitlist.add_front(name)
+        elif choice == "2":
+            name = input("Enter customer name to add to end: ")
+            waitlist.add_end(name)
+        elif choice == "3": 
+            name = input("Enter customer name to remove: ")
+            waitlist.remove(name)
+        elif choice == "4": 
+            waitlist.print_list()
+        elif choice == "5": 
+            print("Exiting waitlist manager.")
+            break 
+        else: 
+            print("Invalid option, Please chose 1-5.")
+
+
+if __name__ == "__main__": 
+    waitlist_manager()
+
+
+"""
+
+Design Memo
+
+This program implements a custom signly linked list to manage an event 
+waitlist. The structure is built from two classes: Node and Linkedlist. 
+Each node stores a customer name and a pointer to the next node, while 
+the LinkedList keeps track of the first node through its head attribute. 
+
+The head is crucial: it represents the entry point of the entire list. 
+By updating the head pointer, we can efficiently add a new customer to 
+the front of the waitlist. Traversal begins at the head and moves through 
+next pointers until the end of the list is resached. This makes linked lists 
+well-suited for dynamic, sequential data that changes frequently. 
+
+A real engnieer might use a custom list like this when efficiency is more 
+important than convience. For example, if customers are constantly being 
+added and removed from the front of a line, linked lists avoid the costly 
+shifting that happens with Python's built-in list. Engineers working on 
+networks packet queues, operating system task schedulers, or waitlist 
+management systems in restaurants could all benefit from a custom linked 
+list because it gives precise control over memory and performance. 
+"""
